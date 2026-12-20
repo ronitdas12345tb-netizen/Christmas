@@ -87,4 +87,64 @@ let d=Math.floor(diff/86400000);
 let h=Math.floor(diff%86400000/3600000);
 let m=Math.floor(diff%3600000/60000);
 let s=Math.floor(diff%60000/1000);
-document.getElementById('countdown').innerHTML=d+' Days : '+h+' H
+document.getElementById('countdown').innerHTML=d+' Days : '+h+' Hrs : '+m+' Min : '+s+' Sec';
+}
+setInterval(updateCount,1000); updateCount();
+
+// GIFT
+function showGift(t){document.getElementById('giftRes').innerHTML='🎉 You Got: '+t;}
+
+// QUIZ - 10 QUESTIONS
+let quizData=[
+{q:"What colour is Santa's dress?",o:["Red ❤️","Blue 💙","Green 💚"],a:0},
+{q:"When is Christmas?",o:["25 Dec 🎄","1 Jan","14 Feb"],a:0},
+{q:"What does Santa ride?",o:["Sleigh 🦌","Car 🚗","Bike 🏍️"],a:0},
+{q:"Where does Santa live?",o:["North Pole ❄️","London","New York"],a:0},
+{q:"What do we put on Christmas Tree?",o:["Lights & Stars ⭐","Shoes","Books"],a:0},
+{q:"Who helps Santa make toys?",o:["Elves 🧝","Minions","Superman"],a:0},
+{q:"What do kids hang for gifts?",o:["Stockings 🧦","Socks","Bags"],a:0},
+{q:"What is Santa's famous laugh?",o:["Ho Ho Ho 🎅","Ha Ha","He He"],a:0},
+{q:"What animal pulls Santa's sleigh?",o:["Reindeer 🦌","Horse","Dog"],a:0},
+{q:"What do we eat on Christmas?",o:["Cake 🎂","Pizza","Noodles"],a:0}
+];
+let qi=0, qscore=0;
+function loadQ(){
+let cur=quizData[qi];
+document.getElementById('qText').innerHTML='<b>Q'+(qi+1)+'. '+cur.q+'</b>';
+document.getElementById('qBtns').innerHTML='';
+cur.o.forEach((opt,idx)=>{
+let b=document.createElement('button');
+b.className='quiz-btn'; b.innerHTML=opt;
+b.onclick=function(){ if(idx==cur.a){qscore++; alert('Correct! 🎉');} else {alert('Oops! Wrong 😅');} document.getElementById('qScore').innerHTML='Score: '+qscore+' | Question '+(qi+1)+' / 10'; };
+document.getElementById('qBtns').appendChild(b);
+});
+}
+function nextQ(){
+if(qi<9){qi++; loadQ(); document.getElementById('qScore').innerHTML='Score: '+qscore+' | Question '+(qi+1)+' / 10';}
+else{alert('Quiz Finished! Your Score: '+qscore+' / 10 🎉');}
+}
+loadQ();
+
+// SPIN
+let prizes=["🎁 Gift!","🍫 Chocolate!","⭐ You are Star!","🤗 Hug!","😂 Try Again!","🎅 Santa Loves You!"];
+function spin(){
+let w=document.getElementById('wheel');
+w.innerHTML='🌀';
+setTimeout(()=>{w.innerHTML='🎡'; document.getElementById('spinRes').innerHTML='🎉 You Won: '+prizes[Math.floor(Math.random()*prizes.length)];},800);
+}
+
+// SANTA GAME
+let sScore=0, sTime=15, sTimer=null;
+function startSanta(){sScore=0; sTime=15; document.getElementById('santaScore').innerHTML=0; clearInterval(sTimer); sTimer=setInterval(()=>{sTime--; document.getElementById('santaTime').innerHTML=sTime; if(sTime<=0){clearInterval(sTimer); alert('Time Up! Your Score: '+sScore+' 🎅');}},1000);}
+function catchSanta(){sScore++; document.getElementById('santaScore').innerHTML=sScore; let s=document.getElementById('santa'); s.style.position='relative'; s.style.left=(Math.random()*80-40)+'px';}
+
+// JOKES
+let jokes=["Why is Santa so good at karate? Because he has a black belt! 😂","What do you call an elf who sings? A wrapper! 🎤","Why did the Christmas tree go to the barber? It needed a trim! 🎄","What does Santa say when he gets stuck? Ho Ho Ho - Help! 😅"];
+function joke(){document.getElementById('jokeRes').innerHTML=jokes[Math.floor(Math.random()*jokes.length)];}
+
+// WISH
+let wishes=["will have an amazing New Year! ✨","will get a big surprise! 🎁","is the sweetest person ever! ❤️","will make all dreams come true in 2026! 🌟","will always be happy! 😊"];
+function makeWish(){let n=document.getElementById('name').value||'My Friend'; document.getElementById('wishRes').innerHTML='🎄 Dear '+n+', you '+wishes[Math.floor(Math.random()*wishes.length)]+' - From Ronit';}
+</script>
+</body>
+</html>
