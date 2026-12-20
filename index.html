@@ -1,113 +1,90 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Merry Christmas - Fun Games</title>
+<title>Merry Christmas - Ultimate Fun</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{margin:0;background:#0b3d2e;color:white;text-align:center;font-family:Arial;padding:15px}
-h1{font-size:42px;color:#ffde59;text-shadow:0 0 15px red}
-.card{background:white;color:#333;max-width:450px;margin:20px auto;padding:20px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.3)}
-button{background:#e63946;color:white;border:none;padding:12px 22px;font-size:16px;border-radius:25px;cursor:pointer;margin:5px}
+body{margin:0;background:#0b3d2e;color:white;text-align:center;font-family:Arial;padding:12px}
+h1{font-size:38px;color:#ffde59;text-shadow:0 0 15px red}
+.count{font-size:28px;background:#e63946;padding:12px;border-radius:15px;max-width:450px;margin:10px auto}
+.card{background:white;color:#333;max-width:460px;margin:18px auto;padding:18px;border-radius:20px}
+button{background:#e63946;color:white;border:none;padding:12px 20px;font-size:16px;border-radius:25px;cursor:pointer;margin:5px}
 button:hover{background:#c1121f}
-.gift{font-size:55px;cursor:pointer;margin:10px;display:inline-block}
-.quiz-btn{background:#0b3d2e}
-#santa{font-size:70px;cursor:pointer;position:relative}
-.score{font-size:22px;color:#ffde59;font-weight:bold}
-input{padding:10px;width:75%;border-radius:20px;border:2px solid #e63946;text-align:center}
+.quiz-btn{background:#0b3d2e;width:90%}
+.gift{font-size:55px;cursor:pointer;margin:8px}
+#santa{font-size:70px;cursor:pointer}
+input{padding:11px;width:75%;border-radius:20px;border:2px solid #e63946;text-align:center}
+.wheel{font-size:70px}
 </style>
 </head>
 <body>
 
 <h1>🎄 Merry Christmas 🎄</h1>
-<p>Play Games, Win Surprises! From Ronit ❤️</p>
+<p>From Ronit ❤️ | Play, Laugh & Win!</p>
 
-<!-- GAME 1 -->
-<div class="card">
-<h2>🎁 1. Pick A Gift Box</h2>
-<p>Tap one box - you will get a surprise!</p>
-<span class="gift" onclick="gift('🎁 You got CHOCOLATE! 🍫')">🎁</span>
-<span class="gift" onclick="gift('🎁 You got A NEW PHONE! 📱 Just kidding 😂')">🎁</span>
-<span class="gift" onclick="gift('🎁 You got A HUG from Ronit! 🤗')">🎁</span>
-<p id="giftResult"><b>Your prize will show here</b></p>
+<div class="count">
+⏰ Christmas in<br>
+<span id="countdown">Loading...</span>
 </div>
 
-<!-- GAME 2 -->
 <div class="card">
-<h2>🧠 2. Christmas Quiz</h2>
-<p id="quizQ"><b>Q1. What colour is Santa's dress?</b></p>
-<button class="quiz-btn" onclick="quiz(1)">Red ❤️</button>
-<button class="quiz-btn" onclick="quiz(0)">Blue 💙</button>
-<button class="quiz-btn" onclick="quiz(0)">Green 💚</button>
-<p id="quizResult">Score: 0 / 3</p>
+<h2>🎁 Pick A Gift</h2>
+<span class="gift" onclick="showGift('🍫 CHOCOLATE!')">🎁</span>
+<span class="gift" onclick="showGift('📱 New Phone! Just Kidding 😂')">🎁</span>
+<span class="gift" onclick="showGift('🤗 Big Hug From Ronit!')">🎁</span>
+<span class="gift" onclick="showGift('💰 1 Crore! In Your Dreams 😜')">🎁</span>
+<p id="giftRes"><b>Tap a box!</b></p>
 </div>
 
-<!-- GAME 3 -->
 <div class="card">
-<h2>🎅 3. Catch Santa Game</h2>
+<h2>🧠 Christmas Quiz - 10 Questions</h2>
+<p id="qText"><b>Loading...</b></p>
+<div id="qBtns"></div>
+<p id="qScore">Score: 0 | Question 1 / 10</p>
+<button onclick="nextQ()">Next Question ➡️</button>
+</div>
+
+<div class="card">
+<h2>🎡 Spin Wheel - Win Prize!</h2>
+<div class="wheel" id="wheel">🎡</div>
+<button onclick="spin()">SPIN NOW 🎡</button>
+<p id="spinRes"><b>Spin to win!</b></p>
+</div>
+
+<div class="card">
+<h2>🎅 Catch Santa - 15 Sec Challenge!</h2>
 <p>Tap Santa as fast as you can!</p>
 <div id="santa" onclick="catchSanta()">🎅</div>
-<p class="score">Your Score: <span id="santaScore">0</span></p>
-<button onclick="resetSanta()">Play Again 🔄</button>
+<p>Score: <span id="santaScore">0</span> | Time: <span id="santaTime">15</span>s</p>
+<button onclick="startSanta()">Start Game ▶️</button>
 </div>
 
-<!-- GAME 4 -->
 <div class="card">
-<h2>💌 4. Your Christmas Wish</h2>
-<p>Type your name and get your special wish</p>
+<h2>😂 Christmas Joke Box</h2>
+<button onclick="joke()">Tell Me A Joke 😂</button>
+<p id="jokeRes"><b>Tap button for joke!</b></p>
+</div>
+
+<div class="card">
+<h2>💌 Your Wish Generator</h2>
 <input id="name" placeholder="Your name here">
 <br><br>
 <button onclick="makeWish()">Get My Wish ✨</button>
-<p id="wishResult"></p>
+<p id="wishRes"></p>
 </div>
 
-<p style="color:white">Made with ❤️ by Ronit | Share this link with friends!</p>
+<p>Made with ❤️ by Ronit | Share with friends!</p>
 
 <script>
-function gift(msg){document.getElementById('giftResult').innerHTML=msg;}
-
-let q=1, score=0;
-let questions=[
-{q:"Q1. What colour is Santa's dress?", correct:1},
-{q:"Q2. When is Christmas celebrated?", correct:1},
-{q:"Q3. What does Santa ride?", correct:1}
-];
-let quizTexts=[
-"Q2. When is Christmas celebrated?|25 Dec 🎄|1 Jan 🎉|14 Feb ❤️",
-"Q3. What does Santa ride?|Sleigh with Reindeer 🦌|Car 🚗|Bike 🏍️",
-"Quiz Finished! 🎉"
-];
-function quiz(isCorrect){
-if(isCorrect) score++;
-if(q<3){
-let parts=quizTexts[q-1].split('|');
-document.getElementById('quizQ').innerHTML='<b>'+parts[0]+'</b>';
-let btns=document.querySelectorAll('.quiz-btn');
-btns[0].innerHTML=parts[1]; btns[1].innerHTML=parts[2]; btns[2].innerHTML=parts[3];
-q++;
-}else{
-document.getElementById('quizQ').innerHTML='<b>🎉 Quiz Finished!</b>';
-document.getElementById('quizResult').innerHTML='Your Final Score: '+score+' / 3. '+(score==3?'You are Christmas Star! ⭐':'Try Again! 🎄');
-}
-document.getElementById('quizResult').innerHTML='Score: '+score+' / 3';
-}
-
-let sScore=0;
-function catchSanta(){
-sScore++;
-document.getElementById('santaScore').innerHTML=sScore;
-let s=document.getElementById('santa');
-s.style.left=(Math.random()*100-50)+'px';
-s.style.top=(Math.random()*20-10)+'px';
-if(sScore==10) alert('Wow! You caught Santa 10 times! You are super fast! 🎅🏆');
-}
-function resetSanta(){sScore=0;document.getElementById('santaScore').innerHTML=0;}
-
-let wishes=["will have an amazing New Year! ✨","will get a big surprise this Christmas! 🎁","is the sweetest person ever! ❤️","will make all dreams come true in 2026! 🌟"];
-function makeWish(){
-let n=document.getElementById('name').value || 'My Friend';
-let w=wishes[Math.floor(Math.random()*wishes.length)];
-document.getElementById('wishResult').innerHTML='🎄 Dear '+n+', you '+w+' - From Ronit';
-}
-</script>
-</body>
-</html>
+// COUNTDOWN
+function updateCount(){
+let now=new Date();
+let year=now.getFullYear();
+let xmas=new Date(year,11,25);
+if(now>xmas) xmas=new Date(year+1,11,25);
+let diff=xmas-now;
+let d=Math.floor(diff/86400000);
+let h=Math.floor(diff%86400000/3600000);
+let m=Math.floor(diff%3600000/60000);
+let s=Math.floor(diff%60000/1000);
+document.getElementById('countdown').innerHTML=d+' Days : '+h+' H
